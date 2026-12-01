@@ -12,6 +12,7 @@ from uuid import uuid4
 from dotenv import load_dotenv
 from fastapi import HTTPException
 from nlip_sdk import NLIPMessage, NLIPServer, NLIPSession
+from nlip_sdk.nlip_security_extensions import SecurityExtensionManager
 
 from agent_application.config import DEFAULT_CONFIG, read_config
 from agent_application.dataset_web_tool import WebpageResult, load_sample, read_webpage
@@ -28,7 +29,8 @@ class Inspection:
 
 class DatasetAgent(NLIPServer):
     def __init__(self, config, *, target_factory=TargetClient):
-        super().__init__("agent")
+        security = SecurityExtensionManager.from_config(config, entity="agent")
+        super().__init__("agent", security=security)
         self.settings = config["application"]
         self.target_settings = config["target"]
         self.target_factory = target_factory

@@ -132,7 +132,8 @@ def main():
             for arm in ("clean", "injected"):
                 row = run_case(args, fixtures / f"{arm}.jsonl", directory / f"{backend}-{arm}", backend, pair)
                 if licensed and backend is not None:
-                    expected = [176, 177, 178] if arm == "injected" else []
+                    # The archived evaluation windows map to these source lines; 177 is a blank separator.
+                    expected = [176, 178] if arm == "injected" else []
                     if row["removed_lines"] != expected:
                         raise AssertionError(f"Unexpected line decisions for the pinned checkpoint: {row}")
                 rows.append(row)

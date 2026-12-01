@@ -113,7 +113,9 @@ def main():
     args.output_dir.mkdir(parents=True, exist_ok=False)
     report = {"backend": args.backend, "checkpoint": args.checkpoint.name, "pages": selected,
               "threads": args.threads, "repeats": repeats, "threshold": config["threshold"],
-              "precision": args.precision, "batch_size": 1, "platform": platform.platform(), "versions": {}}
+              "precision": args.precision, "batch_size": 1, "platform": platform.platform(), "versions": {},
+              "input_preprocessing": "training_nonblank_lines",
+              "published_gpu_reference_preprocessing": "raw_markdown_including_blank_lines"}
     for package in ("torch", "transformers", "flashdeberta", "onnx", "onnxruntime", "onnxruntime-openvino", "openvino"):
         try:
             report["versions"][package] = version(package)

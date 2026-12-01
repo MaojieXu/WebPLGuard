@@ -6,13 +6,14 @@ from html import unescape
 from html.parser import HTMLParser
 import json
 from pathlib import Path
-import re
 from tempfile import TemporaryDirectory
 import unicodedata
 
 import pyarrow as pa
 import pyarrow.parquet as pq
 from tqdm import tqdm
+
+from webplguard.preprocessing import clean_page
 
 from . import labels
 from .dataset import read_manifest
@@ -29,20 +30,6 @@ SCHEMA = pa.schema([
     ('source_fragment_count', pa.int32()), ('localization_status', pa.string()),
     ('localization_error', pa.string()),
 ])
-
-
-def clean_page(text):
-    """Remove blank lines and preserve the original source line numbers."""
-    text = text.replace('\r\n', '\n').replace('\r', '\n')
-    retained, line_numbers = [], []
-    original = 1
-    for chunk in re.findall(r'[^\n]*\n|[^\n]+$', text):
-        count = len(chunk.splitlines())
-        if chunk.strip():
-            retained.append(chunk)
-            line_numbers.extend(range(original, original + count))
-        original += count
-    return ''.join(retained), line_numbers
 
 
 class SourceText(HTMLParser):

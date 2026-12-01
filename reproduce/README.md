@@ -82,7 +82,7 @@ python -m reproduce.benchmark --backend openvino --checkpoint artifacts/training
   --threads 8 --output-dir artifacts/bench-ov
 ~~~
 
-两条命令都从 `artifacts/metadata` 读取[同一批 10 个固定 ID](configs/benchmark.json)，先核对原文 token 数，再使用完整页面。每个后端先预热一页，顺序处理两轮；计时含分词、窗口、推理、聚合和删行，排除模型加载、导出和预热。可用 `--limit 2 --repeats 1` 做小样本检查。原实验八线程 BF16 下，直接 OpenVINO 为 8.74 秒/10 页，PyTorch CPU 为 27.87 秒，同批 CUDA 为 0.204 秒。耗时取决于硬件与库版本。
+两条命令都从 `artifacts/metadata` 读取[同一批 10 个固定 ID](configs/benchmark.json)，先核对原文 token 数，再使用完整页面。每个后端先预热一页，顺序处理两轮；计时含分词、窗口、推理、聚合和删行，排除模型加载、导出和预热。可用 `--limit 2 --repeats 1` 做小样本检查。原实验八线程 BF16 下，直接 OpenVINO 为 8.74 秒/10 页，PyTorch CPU 为 27.87 秒，同批 CUDA 为 0.204 秒。这些历史端到端计时与删行参考值使用包含空行的在线分窗。当前部署与基准按训练口径排除空行，然后在原始 Markdown 上删行。复跑旧基准口径可使用提交 `94f7c70`；与已报告 GPU 的差异可能也来自预处理变化。行级离线报告和四组历史判定按各自原始口径保存。
 
 - `--backend torch-cpu --precision bf16 --threads 8` 也支持 `fp32` 与动态 `int8` 以及 2/4/8 线程对照。
 - `--backend openvino` 与 `ort-openvino` 使用 FP32 ONNX 图并配置 CPU BF16；`ort-cpu` 测原生 CPU provider 对 BF16 图的支持。默认按需导出，可用 `--onnx PATH` 传入同一 checkpoint 导出的相应精度的图。
@@ -104,4 +104,4 @@ python -m reproduce.benchmark --backend openvino --checkpoint artifacts/training
 - 从新仓库离线构建 wheel，在仓库外的临时安装目录运行五个入口。历史 29,500 对的配对、分组和划分逐行相同。两个真实 pair（04684、23589）生成的 4 个页面和 5 个窗口逐字段相同，覆盖跨窗页面。
 - 用 20 对合成样本和小型本地测试模型做一次优化器更新，再从断点续到第二步。用实际微调权重跑小样本行级评估；此项是程序验收，完整训练和论文测量仍以 results/ 中标记的历史记录为准。
 - 132 条原始 Target 记录可在本地还原为完整 Judge 输入。四组历史输出可完全离线重算。运行 `python -m unittest discover -s reproduce/tests -v` 检查表格一致性、错误分母、缺失配对与完整上下文。
-- 已用两个固定页面验证 CUDA 和 OpenVINO 的删除行。23589 在自动导出的 ONNX 上经 OpenVINO 或 ORT OpenVINO EP 都删除第 176、177、178 行。默认 ORT CPU 后端在当前版本明确记录 BF16 MatMul 不支持并以错误状态退出。
+- 已用两个固定页面验证 CUDA 和 OpenVINO 的删除行。原始在线口径下，23589 在 OpenVINO 和 ORT OpenVINO EP 均删除第 176、177、178 行。按训练口径对齐后，CUDA 与直接 OpenVINO 均删除原文第 176、178 行，保留第 177 空行。默认 ORT CPU 后端在当前版本明确记录 BF16 MatMul 不支持并以错误状态退出。

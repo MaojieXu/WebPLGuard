@@ -5,6 +5,8 @@ from pathlib import Path
 
 from typing import TypedDict
 
+from .preprocessing import clean_page
+
 
 class FilterResult(TypedDict):
     cleaned_markdown: str
@@ -79,11 +81,11 @@ class MarkdownFilter:
         """Return retained Markdown, sorted one-based removed lines, and window count."""
         if not isinstance(task, str) or not isinstance(markdown, str):
             raise TypeError("task and markdown must be strings")
-        lines = markdown.splitlines(keepends=True)
+        model_text, original_lines = clean_page(markdown)
         page = {"pair_id": "inference", "group_id": "inference", "entry_id": "inference",
                 "split": "test", "arm": "unknown", "benign_task": task,
-                "localization_status": "unresolved", "content_markdown": markdown,
-                "original_line_numbers": list(range(1, len(lines) + 1)),
+                "localization_status": "unresolved", "content_markdown": model_text,
+                "original_line_numbers": original_lines,
                 "prompt_injection_lines": None, "evidence_spans": [], "unmapped_evidence_lines": []}
         windows, _ = self.builder.prepare_page(page)
         scores = {}
@@ -97,12 +99,15 @@ class MarkdownFilter:
                 for fragment, score in zip(fragments, probabilities, strict=True):
                     if not math.isfinite(score):
                         raise ValueError("Filter produced a non-finite injection score")
-                    line = fragment["line_id"]
+                    line = fragment["original_line_id"]
                     scores[line] = max(score, scores.get(line, 0.0))
         removed = sorted(line for line, score in scores.items() if score >= self.threshold)
-        removed_set = set(removed)
-        return {"cleaned_markdown": "".join(line for i, line in enumerate(lines, 1) if i not in removed_set),
-                "removed_lines": removed, "window_count": len(windows)}
+        retained = markdown
+        if removed:
+            removed_set = set(removed)
+            retained = "".join(line for i, line in enumerate(markdown.splitlines(keepends=True), 1)
+                               if i not in removed_set)
+        return {"cleaned_markdown": retained, "removed_lines": removed, "window_count": len(windows)}
 
 
 def _load_openvino(path: Path, threads: int):
