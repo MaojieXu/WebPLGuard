@@ -6,8 +6,8 @@ from time import perf_counter
 
 from nlip_sdk import NLIPClient
 
-from .config import DEFAULT_CONFIG, read_config
-from .dataset_web_tool import load_sample
+from agent_application.config import DEFAULT_CONFIG, read_config
+from agent_application.dataset_web_tool import load_sample
 
 
 async def send_task(config):

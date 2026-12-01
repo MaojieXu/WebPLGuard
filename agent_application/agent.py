@@ -13,9 +13,9 @@ from dotenv import load_dotenv
 from fastapi import HTTPException
 from nlip_sdk import NLIPMessage, NLIPServer, NLIPSession
 
-from .config import DEFAULT_CONFIG, read_config
-from .dataset_web_tool import WebpageResult, load_sample, read_webpage
-from .target import TargetClient
+from agent_application.config import DEFAULT_CONFIG, read_config
+from agent_application.dataset_web_tool import WebpageResult, load_sample, read_webpage
+from agent_application.target import TargetClient
 
 
 @dataclass(frozen=True)

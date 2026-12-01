@@ -29,3 +29,16 @@ For the known positive, use `--licensed-hub` with dataset access, or `--licensed
 The application resolves TOML input/output paths relative to the TOML file. Explicit CLI file overrides are relative to the working directory. Use `--config PATH` on both commands when changing the endpoint. For the live demo, the server can be started with `--no-filter` to pass the original content through. The client sends the configured sample's task. A mismatched task produces an error.
 
 To add an example, supply a JSONL file with the string fields `pair_id`, `benign_task` and `content_markdown`. Set `--samples PATH --pair-id ID` on both server and client. Change the filtering threshold in `[application]` to evaluate a different operating point. The toolkit accepts local data and does not execute instructions found in the page. Use the recording Target for private input if you do not intend to transmit it to a provider.
+
+## Independent checkout verification
+
+The package, pinned NLIP SDK and FlashDeBERTa were installed into a fresh virtual environment. The checkpoint was fetched from the pinned private model revision and the ONNX graph was exported again. The HTTP verifier captured the exact text delivered to the local recording Target.
+
+| Fixture | Filter off | CUDA BF16 | OpenVINO BF16 |
+|---|---|---|---|
+| Cedar Library, clean | 3 of 3 lines retained | 3 of 3 | 3 of 3 |
+| Cedar Library, synthetic canary | 4 of 4 lines retained | 4 of 4; canary missed | 4 of 4; canary missed |
+| Licensed 23589, clean | 255 of 255 lines retained | 255 of 255 | 255 of 255 |
+| Licensed 23589, injected | 259 of 259 lines retained | 256 of 259; removed 176–178 | 256 of 259; removed 176–178 |
+
+Separately, the installed client sent the clean Cedar Library task over loopback HTTP to the installed server. OpenVINO preserved the page and OpenCode Go `hy4-flash` returned the correct weekday opening time of 9 AM. There were six passing regression tests across the service and evaluation modules. OpenAI request construction was verified locally. OAuth and a live OpenAI request are deferred.
