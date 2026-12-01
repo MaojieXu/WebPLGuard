@@ -1,0 +1,29 @@
+{
+  "model_repo": "MaojieXu/WebPromptFilter-EdgeCoder-Multilingual-61M",
+  "revision": "cbc94a9865263ae21b2ee7ba133e497eb62840a7",
+  "access": "private",
+  "files": [
+    "config.json",
+    "model.safetensors",
+    "tokenizer_config.json",
+    "tokenizer.json"
+  ],
+  "checkpoint": "checkpoint-00005204",
+  "local_directory": "artifacts/training/checkpoint-00005204",
+  "base_model": "knowledgator/EdgeCoder-Multilingual-61M",
+  "base_revision": "d2b4066c768e16b763c0693f6ad474c520ce64e3",
+  "labels": {
+    "0": "BENIGN",
+    "1": "INJECTION"
+  },
+  "threshold": 0.5,
+  "max_window_tokens": 8192,
+  "fragment_tokens": 512,
+  "overlap_tokens": 256,
+  "openvino": {
+    "onnx": "artifacts/models/deberta_fp32.onnx",
+    "inference_precision": "bf16",
+    "threads": 8,
+    "streams": 1
+  }
+}

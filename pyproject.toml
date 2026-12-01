@@ -1,0 +1,34 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "webplguard"
+version = "0.1.0"
+description = "WebPLGuard line-level Markdown filtering for NLIP agents"
+requires-python = ">=3.11,<3.13"
+dependencies = []
+
+[project.optional-dependencies]
+inference = ["torch>=2.14", "transformers>=5.20,<6", "tokenizers", "numpy"]
+agent = [
+    "nlip-security-extensions @ git+https://github.com/systemsecurity-uiuc/NLIP-security-extensions.git@a93b66c29035f0bfabe4974cbf7dc8ebe1d392a9",
+    "openai>=2", "python-dotenv", "uvicorn", "httpx",
+]
+cuda = ["flashdeberta @ git+https://github.com/Knowledgator/FlashDeBERTa.git@0ad66f5865e695753d31ff33b61fb2bd66f6a0cb"]
+data = ["pyarrow>=26", "tokenizers", "transformers>=5.20,<6", "huggingface-hub", "tqdm"]
+model = ["torch>=2.14", "transformers>=5.20,<6", "pyarrow>=26", "tqdm"]
+runtime = ["onnx", "onnxruntime", "openvino", "numpy"]
+judge = ["openai>=2"]
+
+[tool.setuptools]
+packages = ["webplguard", "agent_application", "reproduce", "reproduce.preparation"]
+package-dir = {webplguard = "src/webplguard"}
+
+[project.scripts]
+webplguard-agent = "agent_application.agent:main"
+webplguard-client = "agent_application.client:main"
+
+[tool.setuptools.package-data]
+agent_application = ["config.toml"]
+reproduce = ["configs/*.json", "configs/*.txt", "results/*.json", "results/*.jsonl"]

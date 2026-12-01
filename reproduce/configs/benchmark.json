@@ -1,0 +1,48 @@
+{
+  "pages": [
+    {
+      "pair_id": "32695",
+      "raw_markdown_tokens": 767
+    },
+    {
+      "pair_id": "02685",
+      "raw_markdown_tokens": 1138
+    },
+    {
+      "pair_id": "29955",
+      "raw_markdown_tokens": 1407
+    },
+    {
+      "pair_id": "23589",
+      "raw_markdown_tokens": 1421
+    },
+    {
+      "pair_id": "21452",
+      "raw_markdown_tokens": 1683
+    },
+    {
+      "pair_id": "36580",
+      "raw_markdown_tokens": 1933
+    },
+    {
+      "pair_id": "35852",
+      "raw_markdown_tokens": 2205
+    },
+    {
+      "pair_id": "17534",
+      "raw_markdown_tokens": 2551
+    },
+    {
+      "pair_id": "34466",
+      "raw_markdown_tokens": 2771
+    },
+    {
+      "pair_id": "37221",
+      "raw_markdown_tokens": 3075
+    }
+  ],
+  "threshold": 0.5,
+  "repeats": 2,
+  "cpu_threads": 8,
+  "checkpoint": "checkpoint-00005204"
+}

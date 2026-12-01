@@ -1,0 +1,171 @@
+{
+  "config": {
+    "checkpoint": "checkpoint-00005204",
+    "threshold": 0.5,
+    "batch_size": 1,
+    "max_tokens": 8192,
+    "fragment_tokens": 512,
+    "overlap_tokens": 256,
+    "precision": "BF16 autocast",
+    "compile": false,
+    "warmup_forwards_per_benchmark_window": 3,
+    "benchmark_windows_per_bucket": 8,
+    "benchmark_repeats": 5,
+    "benchmark_seed": 42,
+    "benchmark_windows": 32,
+    "accuracy_cache_clear_interval": 16
+  },
+  "environment": {
+    "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.35",
+    "python": "3.12.13",
+    "torch": "2.15.0+cu132",
+    "cuda_runtime": "13.2",
+    "gpu": "NVIDIA GeForce RTX 4090 D",
+    "flashdeberta": "0.0.9",
+    "transformers": "5.24.1"
+  },
+  "coverage": {
+    "pairs": 2950,
+    "page_status": {
+      "benign": 2950,
+      "located": 2894,
+      "unresolved": 56
+    },
+    "supervised_fragments": 1710695,
+    "unknown_fragments": 17445,
+    "pages": 5900,
+    "pages_by_arm": {
+      "control": 2950,
+      "attack": 2950
+    },
+    "pages_with_windows": 5900,
+    "pages_with_windows_by_arm": {
+      "control": 2950,
+      "attack": 2950
+    },
+    "pages_with_supervised_fragments": 5844,
+    "pages_with_supervised_fragments_by_arm": {
+      "control": 2950,
+      "attack": 2894
+    },
+    "windows": 7441,
+    "windows_by_arm": {
+      "control": 3677,
+      "attack": 3764
+    },
+    "evaluated_pages": 5844,
+    "evaluated_pages_by_arm": {
+      "control": 2950,
+      "attack": 2894
+    },
+    "evaluated_lines": 1704660,
+    "evaluated_lines_by_arm": {
+      "control": 839822,
+      "attack": 864838
+    },
+    "positive_lines": 50778,
+    "positive_lines_by_arm": {
+      "control": 0,
+      "attack": 50778
+    },
+    "negative_lines": 1653882,
+    "negative_lines_by_arm": {
+      "control": 839822,
+      "attack": 814060
+    },
+    "excluded_unknown_lines": 17382,
+    "excluded_unknown_lines_by_arm": {
+      "control": 0,
+      "attack": 17382
+    }
+  },
+  "metrics": {
+    "all": {
+      "tp": 48739,
+      "fp": 1399,
+      "fn": 2039,
+      "tn": 1652483,
+      "precision": 0.9720970122462005,
+      "recall": 0.9598448146835243,
+      "f1": 0.9659320623092473,
+      "false_positive_rate": 0.0008458886425996534
+    },
+    "by_arm": {
+      "control": {
+        "tp": 0,
+        "fp": 359,
+        "fn": 0,
+        "tn": 839463,
+        "precision": 0.0,
+        "recall": null,
+        "f1": 0.0,
+        "false_positive_rate": 0.00042747153563493215
+      },
+      "attack": {
+        "tp": 48739,
+        "fp": 1040,
+        "fn": 2039,
+        "tn": 813020,
+        "precision": 0.9791076558388075,
+        "recall": 0.9598448146835243,
+        "f1": 0.9693805503346361,
+        "false_positive_rate": 0.0012775471095496647
+      }
+    }
+  },
+  "timing": {
+    "forward_only": {
+      "count": 160,
+      "mean_ms": 31.73413842632726,
+      "median_ms": 29.17068498209119,
+      "p95_ms": 55.35257002338767
+    },
+    "forward_only_by_tokens": {
+      "1-2048": {
+        "count": 40,
+        "mean_ms": 24.83417052862933,
+        "median_ms": 21.698399999877438,
+        "p95_ms": 38.54218003107235
+      },
+      "2049-4096": {
+        "count": 40,
+        "mean_ms": 24.407437778427266,
+        "median_ms": 25.361985492054373,
+        "p95_ms": 33.46155001781881
+      },
+      "4097-6144": {
+        "count": 40,
+        "mean_ms": 25.309502900927328,
+        "median_ms": 24.85874603735283,
+        "p95_ms": 32.125341007485986
+      },
+      "6145-8192": {
+        "count": 40,
+        "mean_ms": 52.38544249732513,
+        "median_ms": 54.63715348741971,
+        "p95_ms": 55.838677973952144
+      }
+    },
+    "load_seconds": 4.277516397007275,
+    "scan_wall_seconds": 255.2309179030126,
+    "definition": "Synchronized batch-1 forward on sampled windows. Each exact input shape is warmed before timing unless warmup is set to zero. Timed calls exclude transfers and scoring. Cache clearing occurs only outside the benchmark."
+  },
+  "memory_bytes": {
+    "rss_before_load": 819306496,
+    "cuda_allocated_before_load": 0,
+    "cuda_reserved_before_load": 0,
+    "rss_after_load": 1329876992,
+    "cuda_allocated_after_load": 123656192,
+    "cuda_reserved_after_load": 127926272,
+    "rss_after_benchmark": 1728090112,
+    "process_peak_rss_through_benchmark": 1726017536,
+    "cuda_peak_allocated_during_measurement": 401666560,
+    "cuda_peak_reserved_during_measurement": 643825664
+  },
+  "dataset": {
+    "id": "perplexity-ai/browsesafe-plus-plus",
+    "revision": "7674843074bf3b36c0a0209dfd06e03cf47743dd",
+    "partition": "upstream train",
+    "internal_split_seed": 42
+  }
+}
