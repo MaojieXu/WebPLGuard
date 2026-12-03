@@ -74,10 +74,9 @@ The dependency groups are defined in `pyproject.toml`. The `constraints.txt` fil
 
 ### Download the Filter Model
 
-The fine-tuned checkpoint is currently hosted in a private Hugging Face model repository. Request read access from its owner, then download the pinned revision and export an ONNX model for the CPU runtime:
+The fine-tuned checkpoint is hosted in a public Hugging Face model repository. Download the pinned revision and export an ONNX model for the CPU runtime:
 
 ```bash
-hf auth login
 hf download MaojieXu/WebPromptFilter-EdgeCoder-Multilingual-61M \
   config.json model.safetensors tokenizer.json tokenizer_config.json \
   --revision cbc94a9865263ae21b2ee7ba133e497eb62840a7 \

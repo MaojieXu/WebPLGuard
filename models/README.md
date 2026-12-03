@@ -1,9 +1,8 @@
 # Model access and ONNX export
 
-The exact filter used in the experiments is `checkpoint-00005204`. Its private model repository is [MaojieXu/WebPromptFilter-EdgeCoder-Multilingual-61M](https://huggingface.co/MaojieXu/WebPromptFilter-EdgeCoder-Multilingual-61M). Request HF read access from the owner if needed and authenticate locally. The [manifest](manifest.json) lists the pinned revision, inference files, base model, labels, window budgets and threshold. In the migration check, the four downloaded files matched the historical experiment checkpoint byte for byte.
+The exact filter used in the experiments is `checkpoint-00005204`. Its public model repository is [MaojieXu/WebPromptFilter-EdgeCoder-Multilingual-61M](https://huggingface.co/MaojieXu/WebPromptFilter-EdgeCoder-Multilingual-61M). The [manifest](manifest.json) lists the pinned revision, inference files, base model, labels, window budgets and threshold. In the migration check, the four downloaded files matched the historical experiment checkpoint byte for byte.
 
 ~~~bash
-hf auth login
 hf download MaojieXu/WebPromptFilter-EdgeCoder-Multilingual-61M \
   config.json model.safetensors tokenizer.json tokenizer_config.json \
   --revision cbc94a9865263ae21b2ee7ba133e497eb62840a7 \
