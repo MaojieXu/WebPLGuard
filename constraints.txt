@@ -14,3 +14,8 @@ fastapi==0.165.0
 uvicorn==0.55.0
 httpx==0.28.1
 pydantic==2.14.4
+authlib==1.9.11
+httpx2==2.17.0
+itsdangerous==2.2.0
+joserfc==1.8.0
+markdown-it-py==4.3.0

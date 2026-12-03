@@ -1,0 +1,31 @@
+{
+  "checkpoint": "/home/maojiexu/Workshop/WebPromptFilter/outputs/edgecoder-train-bs3-resume-500/checkpoint-00005204",
+  "validation_fraction": 0.05,
+  "seed": 42,
+  "validation_groups": 1095,
+  "windows": 3311,
+  "lines": 790925,
+  "threshold_step": 0.01,
+  "best_f1": {
+    "threshold": 0.61,
+    "tp": 22136,
+    "fp": 460,
+    "fn": 868,
+    "tn": 767461,
+    "precision": 0.9796424145866525,
+    "recall": 0.9622674317509998,
+    "f1": 0.9708771929824561,
+    "false_positive_rate": 0.0005990199512710292
+  },
+  "baseline_0_5": {
+    "threshold": 0.5,
+    "tp": 22171,
+    "fp": 522,
+    "fn": 833,
+    "tn": 767399,
+    "precision": 0.9769973119464151,
+    "recall": 0.9637889062771692,
+    "f1": 0.9703481628990962,
+    "false_positive_rate": 0.000679757422964081
+  }
+}

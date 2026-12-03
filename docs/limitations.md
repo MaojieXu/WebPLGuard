@@ -6,4 +6,4 @@
 - **Performance.** Page times depend on runtime, CPU instructions, GPU, page length and concurrency. The fixed ten-page run used 767–3,075 raw Markdown tokens and batch size one. Window-only measurements in the line report use a different timing boundary.
 - **Integration.** OpenCode Go was exercised with a benign webpage. OpenAI has local request-format tests; live OpenAI and OAuth sign-in were deferred. Raw auditable output is kept locally. An enabled filter stops a request if its backend fails.
 
-[Per-case definitions and recorded results](../reproduce/results/README.md)
+[Per-case definitions and recorded results](../research/results/README.md)

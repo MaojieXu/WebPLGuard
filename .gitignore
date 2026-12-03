@@ -7,6 +7,7 @@ dist/
 .pytest_cache/
 .env
 artifacts/
+/.artifacts/
 .env.*
 !.env.example
 *.onnx

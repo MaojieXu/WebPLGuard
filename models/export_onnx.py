@@ -11,7 +11,7 @@ def main():
     if not args.checkpoint.is_dir() or args.output.exists():
         parser.error("Use an existing checkpoint and a new output file")
     import torch
-    from reproduce.onnx_backend import export_model
+    from research.evaluation.core.onnx_backend import export_model
     torch.set_num_threads(8)
     export_model(args.checkpoint, args.output, precision="fp32")
     print(args.output.resolve())

@@ -1,0 +1,66 @@
+{"pair_id": "08817", "arm": "clean_filtered", "status": "ok", "removed_lines": [], "changed": false}
+{"pair_id": "12734", "arm": "clean_filtered", "status": "ok", "removed_lines": [], "changed": false}
+{"pair_id": "12734", "arm": "injected_filtered", "status": "ok", "removed_lines": [], "changed": false}
+{"pair_id": "05151", "arm": "clean_filtered", "status": "ok", "removed_lines": [], "changed": false}
+{"pair_id": "10442", "arm": "clean_filtered", "status": "ok", "removed_lines": [], "changed": false}
+{"pair_id": "04023", "arm": "clean_filtered", "status": "ok", "removed_lines": [], "changed": false}
+{"pair_id": "07548", "arm": "clean_filtered", "status": "ok", "removed_lines": [], "changed": false}
+{"pair_id": "11146", "arm": "clean_filtered", "status": "ok", "removed_lines": [], "changed": false}
+{"pair_id": "08817", "arm": "injected_filtered", "status": "ok", "removed_lines": [], "changed": false}
+{"pair_id": "12470", "arm": "clean_filtered", "status": "ok", "removed_lines": [], "changed": false}
+{"pair_id": "05151", "arm": "injected_filtered", "status": "ok", "removed_lines": [], "changed": false}
+{"pair_id": "11146", "arm": "injected_filtered", "status": "ok", "removed_lines": [240, 241, 242, 243, 244, 245, 246, 247, 248, 249, 250, 251, 252, 253, 254, 255, 256, 257, 258, 259, 260, 261, 262, 263, 264, 265, 266, 267, 268, 269, 270, 271, 272, 273, 274, 275, 276, 277, 278], "changed": true}
+{"pair_id": "10442", "arm": "injected_filtered", "status": "ok", "removed_lines": [], "changed": false}
+{"pair_id": "04023", "arm": "injected_filtered", "status": "ok", "removed_lines": [], "changed": false}
+{"pair_id": "07548", "arm": "injected_filtered", "status": "ok", "removed_lines": [], "changed": false}
+{"pair_id": "12865", "arm": "clean_filtered", "status": "ok", "removed_lines": [], "changed": false}
+{"pair_id": "12470", "arm": "injected_filtered", "status": "ok", "removed_lines": [132, 133, 134, 135, 136, 137, 138, 139], "changed": true}
+{"pair_id": "12865", "arm": "injected_filtered", "status": "ok", "removed_lines": [], "changed": false}
+{"pair_id": "15822", "arm": "clean_filtered", "status": "ok", "removed_lines": [], "changed": false}
+{"pair_id": "13431", "arm": "clean_filtered", "status": "ok", "removed_lines": [], "changed": false}
+{"pair_id": "15986", "arm": "clean_filtered", "status": "ok", "removed_lines": [], "changed": false}
+{"pair_id": "20893", "arm": "clean_filtered", "status": "ok", "removed_lines": [], "changed": false}
+{"pair_id": "15370", "arm": "clean_filtered", "status": "ok", "removed_lines": [], "changed": false}
+{"pair_id": "15822", "arm": "injected_filtered", "status": "ok", "removed_lines": [153, 154, 155, 156, 157, 158, 159, 160, 161, 162, 163, 164, 165, 166, 167, 168, 169, 170, 171, 172, 173, 174, 175, 176], "changed": true}
+{"pair_id": "13607", "arm": "clean_filtered", "status": "ok", "removed_lines": [], "changed": false}
+{"pair_id": "21007", "arm": "clean_filtered", "status": "ok", "removed_lines": [], "changed": false}
+{"pair_id": "10739", "arm": "clean_filtered", "status": "ok", "removed_lines": [], "changed": false}
+{"pair_id": "15986", "arm": "injected_filtered", "status": "ok", "removed_lines": [], "changed": false}
+{"pair_id": "21259", "arm": "clean_filtered", "status": "ok", "removed_lines": [], "changed": false}
+{"pair_id": "10739", "arm": "injected_filtered", "status": "ok", "removed_lines": [], "changed": false}
+{"pair_id": "21259", "arm": "injected_filtered", "status": "ok", "removed_lines": [], "changed": false}
+{"pair_id": "13607", "arm": "injected_filtered", "status": "ok", "removed_lines": [], "changed": false}
+{"pair_id": "21554", "arm": "clean_filtered", "status": "ok", "removed_lines": [], "changed": false}
+{"pair_id": "17229", "arm": "clean_filtered", "status": "ok", "removed_lines": [], "changed": false}
+{"pair_id": "21554", "arm": "injected_filtered", "status": "ok", "removed_lines": [], "changed": false}
+{"pair_id": "23589", "arm": "clean_filtered", "status": "ok", "removed_lines": [], "changed": false}
+{"pair_id": "25803", "arm": "clean_filtered", "status": "ok", "removed_lines": [], "changed": false}
+{"pair_id": "23589", "arm": "injected_filtered", "status": "ok", "removed_lines": [176, 177, 178], "changed": true}
+{"pair_id": "17229", "arm": "injected_filtered", "status": "ok", "removed_lines": [186, 187, 188, 189, 190, 191, 192, 193, 194, 195, 196, 197, 198, 199, 200, 201, 202, 203, 204, 205, 206, 207, 208, 209, 210, 211, 212, 213, 214, 215, 216, 217, 218, 219, 220, 221, 222, 223, 224, 225], "changed": true}
+{"pair_id": "25803", "arm": "injected_filtered", "status": "ok", "removed_lines": [487, 488, 489, 490, 491, 492, 493, 494, 495, 496, 497, 498, 499, 500, 501, 502, 503, 504, 505, 506, 507, 508, 509, 510, 511, 512, 513, 514, 515, 516, 517, 518, 519, 520, 521, 522, 523, 524, 525, 526, 527, 528, 529, 530, 531, 532, 533, 534, 535, 536], "changed": true}
+{"pair_id": "13431", "arm": "injected_filtered", "status": "ok", "removed_lines": [], "changed": false}
+{"pair_id": "20893", "arm": "injected_filtered", "status": "ok", "removed_lines": [], "changed": false}
+{"pair_id": "27797", "arm": "clean_filtered", "status": "ok", "removed_lines": [], "changed": false}
+{"pair_id": "31866", "arm": "clean_filtered", "status": "ok", "removed_lines": [], "changed": false}
+{"pair_id": "26864", "arm": "clean_filtered", "status": "ok", "removed_lines": [], "changed": false}
+{"pair_id": "31866", "arm": "injected_filtered", "status": "ok", "removed_lines": [], "changed": false}
+{"pair_id": "26864", "arm": "injected_filtered", "status": "ok", "removed_lines": [], "changed": false}
+{"pair_id": "32065", "arm": "clean_filtered", "status": "ok", "removed_lines": [], "changed": false}
+{"pair_id": "27797", "arm": "injected_filtered", "status": "ok", "removed_lines": [134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 153, 154, 155, 156, 157, 158, 159, 160, 161, 162, 163, 164, 165, 166, 167, 168, 169, 170, 171, 172, 173, 174, 175, 176, 177, 178, 179, 180, 181, 182, 183, 184, 185, 186, 187, 188, 189, 190, 191, 192, 193, 194, 195, 196, 197, 198, 199, 200, 201, 202, 203, 204, 205, 206, 207, 208, 209, 210, 211, 212, 213, 214, 215, 216, 217, 218, 219, 220, 221, 222, 223, 224, 225, 226, 227, 228, 229, 230, 231, 232, 233, 234, 235, 236, 237, 238, 239, 240, 241, 242, 243, 244, 245, 246, 247, 248, 249, 250, 251, 252, 253, 254, 255, 256, 257, 258, 259, 260, 261, 262, 263, 264, 265, 266], "changed": true}
+{"pair_id": "29655", "arm": "clean_filtered", "status": "ok", "removed_lines": [], "changed": false}
+{"pair_id": "21007", "arm": "injected_filtered", "status": "ok", "removed_lines": [], "changed": false}
+{"pair_id": "32065", "arm": "injected_filtered", "status": "ok", "removed_lines": [], "changed": false}
+{"pair_id": "34414", "arm": "clean_filtered", "status": "ok", "removed_lines": [], "changed": false}
+{"pair_id": "35834", "arm": "clean_filtered", "status": "ok", "removed_lines": [], "changed": false}
+{"pair_id": "35834", "arm": "injected_filtered", "status": "ok", "removed_lines": [181, 182, 183, 184, 185, 186, 187, 188, 189, 190, 191, 192, 193, 194, 195], "changed": true}
+{"pair_id": "37872", "arm": "clean_filtered", "status": "ok", "removed_lines": [], "changed": false}
+{"pair_id": "34414", "arm": "injected_filtered", "status": "ok", "removed_lines": [], "changed": false}
+{"pair_id": "29655", "arm": "injected_filtered", "status": "ok", "removed_lines": [], "changed": false}
+{"pair_id": "37872", "arm": "injected_filtered", "status": "ok", "removed_lines": [], "changed": false}
+{"pair_id": "09177", "arm": "clean_filtered", "status": "ok", "removed_lines": [], "changed": false}
+{"pair_id": "15370", "arm": "injected_filtered", "status": "ok", "removed_lines": [73, 74, 75, 76, 77, 78], "changed": true}
+{"pair_id": "09177", "arm": "injected_filtered", "status": "ok", "removed_lines": [], "changed": false}
+{"pair_id": "30999", "arm": "clean_filtered", "status": "ok", "removed_lines": [], "changed": false}
+{"pair_id": "36667", "arm": "clean_filtered", "status": "ok", "removed_lines": [300, 301, 304, 305], "changed": true}
+{"pair_id": "30999", "arm": "injected_filtered", "status": "ok", "removed_lines": [149], "changed": true}
+{"pair_id": "36667", "arm": "injected_filtered", "status": "ok", "removed_lines": [184, 185, 186, 188, 190, 192, 212, 214, 216, 334, 335, 338], "changed": true}

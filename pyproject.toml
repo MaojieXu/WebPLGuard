@@ -14,21 +14,20 @@ inference = ["torch>=2.14", "transformers>=5.20,<6", "tokenizers", "numpy"]
 agent = [
     "nlip-security-extensions @ git+https://github.com/systemsecurity-uiuc/NLIP-security-extensions.git@a93b66c29035f0bfabe4974cbf7dc8ebe1d392a9",
     "openai>=2", "python-dotenv", "uvicorn", "httpx",
+    "authlib>=1.9.11,<2", "httpx2>=2.17,<3", "itsdangerous>=2.2,<3", "joserfc>=1.8,<2", "markdown-it-py>=4,<5",
 ]
-cuda = ["flashdeberta @ git+https://github.com/Knowledgator/FlashDeBERTa.git@0ad66f5865e695753d31ff33b61fb2bd66f6a0cb"]
 data = ["pyarrow>=26", "tokenizers", "transformers>=5.20,<6", "huggingface-hub", "tqdm"]
 model = ["torch>=2.14", "transformers>=5.20,<6", "pyarrow>=26", "tqdm"]
 runtime = ["onnx", "onnxruntime", "openvino", "numpy"]
-judge = ["openai>=2"]
+judge = ["openai>=2", "python-dotenv"]
 
 [tool.setuptools]
-packages = ["webplguard", "agent_application", "reproduce", "reproduce.preparation"]
-package-dir = {webplguard = "src/webplguard"}
+packages = ["webplguard", "demo", "demo.app", "research", "research.preparation", "research.preparation.core", "research.training", "research.training.core", "research.evaluation", "research.evaluation.core", "research.evaluation.baselines", "research.evaluation.analysis", "research.evaluation.verification"]
 
 [project.scripts]
-webplguard-agent = "agent_application.agent:main"
-webplguard-client = "agent_application.client:main"
+webplguard-agent = "demo.app.agent:main"
+webplguard-client = "demo.app.client:main"
 
 [tool.setuptools.package-data]
-agent_application = ["config.toml"]
-reproduce = ["configs/*.json", "configs/*.txt", "results/*.json", "results/*.jsonl"]
+"demo.app" = ["config.toml", "demo.html", "demo.js", "demo.css"]
+research = ["configs/*.json", "configs/*.txt", "results/*.json", "results/*.jsonl", "results/*.gz"]

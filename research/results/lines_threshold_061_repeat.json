@@ -1,0 +1,167 @@
+{
+  "config": {
+    "checkpoint": "/home/maojiexu/Workshop/WebPromptFilter/outputs/edgecoder-train-bs3-resume-500/checkpoint-00005204",
+    "windows": "/home/maojiexu/Workshop/WebPromptFilter/data/processed/prepared_markdown_windows_edgecoder/test.parquet",
+    "pages": "/home/maojiexu/Workshop/WebPromptFilter/data/processed/prepared_markdown_pages/test.parquet",
+    "threshold": 0.61,
+    "batch_size": 1,
+    "max_tokens": 8192,
+    "fragment_tokens": 512,
+    "overlap_tokens": 256,
+    "precision": "BF16 autocast",
+    "compile": false,
+    "warmup_forwards_per_benchmark_window": 3,
+    "benchmark_windows_per_bucket": 8,
+    "benchmark_repeats": 5,
+    "benchmark_seed": 42,
+    "benchmark_windows": 32,
+    "accuracy_cache_clear_interval": 16
+  },
+  "environment": {
+    "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.35",
+    "python": "3.12.13",
+    "torch": "2.15.0+cu132",
+    "cuda_runtime": "13.2",
+    "gpu": "NVIDIA GeForce RTX 4090 D",
+    "flashdeberta": "0.0.9",
+    "transformers": "5.24.1"
+  },
+  "coverage": {
+    "pairs": 2950,
+    "page_status": {
+      "benign": 2950,
+      "located": 2894,
+      "unresolved": 56
+    },
+    "supervised_fragments": 1710695,
+    "unknown_fragments": 17445,
+    "pages": 5900,
+    "pages_by_arm": {
+      "control": 2950,
+      "attack": 2950
+    },
+    "pages_with_windows": 5900,
+    "pages_with_windows_by_arm": {
+      "control": 2950,
+      "attack": 2950
+    },
+    "pages_with_supervised_fragments": 5844,
+    "pages_with_supervised_fragments_by_arm": {
+      "control": 2950,
+      "attack": 2894
+    },
+    "windows": 7441,
+    "windows_by_arm": {
+      "control": 3677,
+      "attack": 3764
+    },
+    "evaluated_pages": 5844,
+    "evaluated_pages_by_arm": {
+      "control": 2950,
+      "attack": 2894
+    },
+    "evaluated_lines": 1704660,
+    "evaluated_lines_by_arm": {
+      "control": 839822,
+      "attack": 864838
+    },
+    "positive_lines": 50778,
+    "positive_lines_by_arm": {
+      "control": 0,
+      "attack": 50778
+    },
+    "negative_lines": 1653882,
+    "negative_lines_by_arm": {
+      "control": 839822,
+      "attack": 814060
+    },
+    "excluded_unknown_lines": 17382,
+    "excluded_unknown_lines_by_arm": {
+      "control": 0,
+      "attack": 17382
+    }
+  },
+  "metrics": {
+    "all": {
+      "tp": 48657,
+      "fp": 1254,
+      "fn": 2121,
+      "tn": 1652628,
+      "precision": 0.9748752779948308,
+      "recall": 0.9582299421009098,
+      "f1": 0.9664809462801299,
+      "false_positive_rate": 0.0007582161242458651
+    },
+    "by_arm": {
+      "control": {
+        "tp": 0,
+        "fp": 316,
+        "fn": 0,
+        "tn": 839506,
+        "precision": 0.0,
+        "recall": null,
+        "f1": 0.0,
+        "false_positive_rate": 0.00037627020963966175
+      },
+      "attack": {
+        "tp": 48657,
+        "fp": 938,
+        "fn": 2121,
+        "tn": 813122,
+        "precision": 0.9810868031051517,
+        "recall": 0.9582299421009098,
+        "f1": 0.9695236766859614,
+        "false_positive_rate": 0.0011522492199592168
+      }
+    }
+  },
+  "timing": {
+    "forward_only": {
+      "count": 160,
+      "mean_ms": 30.517209068784723,
+      "median_ms": 26.857916498556733,
+      "p95_ms": 54.65605400968343
+    },
+    "forward_only_by_tokens": {
+      "1-2048": {
+        "count": 40,
+        "mean_ms": 27.41986083856318,
+        "median_ms": 30.631213972810656,
+        "p95_ms": 37.20796504057944
+      },
+      "2049-4096": {
+        "count": 40,
+        "mean_ms": 17.478371295146644,
+        "median_ms": 16.481926024425775,
+        "p95_ms": 24.221844971179962
+      },
+      "4097-6144": {
+        "count": 40,
+        "mean_ms": 25.14742170169484,
+        "median_ms": 24.450631986837834,
+        "p95_ms": 32.08839404396713
+      },
+      "6145-8192": {
+        "count": 40,
+        "mean_ms": 52.02318243973423,
+        "median_ms": 54.472111514769495,
+        "p95_ms": 54.74083893932402
+      }
+    },
+    "load_seconds": 4.297258659964427,
+    "scan_wall_seconds": 251.8924328200519,
+    "definition": "Synchronized batch-1 forward on sampled windows. Each exact input shape is warmed before timing unless warmup is set to zero. Timed calls exclude transfers and scoring. Cache clearing occurs only outside the benchmark."
+  },
+  "memory_bytes": {
+    "rss_before_load": 823492608,
+    "cuda_allocated_before_load": 0,
+    "cuda_reserved_before_load": 0,
+    "rss_after_load": 1288015872,
+    "cuda_allocated_after_load": 123656192,
+    "cuda_reserved_after_load": 127926272,
+    "rss_after_benchmark": 1719566336,
+    "process_peak_rss_through_benchmark": 1717297152,
+    "cuda_peak_allocated_during_measurement": 401666560,
+    "cuda_peak_reserved_during_measurement": 643825664
+  }
+}

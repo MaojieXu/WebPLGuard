@@ -1,0 +1,27 @@
+[entities.agent]
+host = "127.0.0.1"
+port = 8011
+endpoint = "http://127.0.0.1:8011/nlip"
+
+# File paths in this table are relative to this TOML file.
+[application]
+samples = "../examples/clean.jsonl"
+pair_id = "cedar-hours"
+checkpoint = "../../artifacts/training/checkpoint-00005204"
+output_dir = "../../artifacts/nlip"
+filter_enabled = true
+threshold = 0.5
+filter_onnx_model = "../../artifacts/models/deberta_fp32.onnx"
+filter_threads = 8
+
+[target]
+provider = "opencode_go"
+
+[target.opencode_go]
+model = "hy4-flash"
+temperature = 0
+reasoning_effort = "none"
+max_output_tokens = 4096
+
+[target.openai]
+model = "gpt-4.1-mini"

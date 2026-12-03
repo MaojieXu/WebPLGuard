@@ -10,12 +10,11 @@ hf download MaojieXu/WebPromptFilter-EdgeCoder-Multilingual-61M \
   --local-dir artifacts/training/checkpoint-00005204
 ~~~
 
-If you already have the trained checkpoint, copy these four files into that directory. Another option is to [train your own checkpoint](../reproduce/README.md) and set `application.checkpoint` to its directory. The base checkpoint alone does not supply the fine-tuned line classifier.
+If you already have the trained checkpoint, copy these four files into that directory. Another option is to [train your own checkpoint](../research/README.md) and set `application.checkpoint` to its directory. The base checkpoint alone does not supply the fine-tuned line classifier.
 
-## Select a backend
+## OpenVINO CPU
 
-- **CUDA.** Install the `cuda` extra with CUDA-enabled PyTorch and a BF16-capable GPU. Select `cuda` in the agent configuration or CLI. It loads the checkpoint and tokenizer directly.
-- **OpenVINO CPU.** Install the `inference,runtime` extras. Export once with `python models/export_onnx.py`. The dynamic ONNX graph holds FP32 weights, and the CPU runtime requests BF16 inference with eight threads and one stream. Keep the checkpoint tokenizer files available. Select `openvino` in the agent CLI. On other CPUs confirm support and usable latency on that machine.
+Install the `inference,runtime` extras. Export once with `python models/export_onnx.py`. The dynamic ONNX graph holds FP32 weights, and the CPU runtime requests BF16 inference with eight threads and one stream. Keep the checkpoint tokenizer files available. On other CPUs confirm support and usable latency on that machine.
 
 The exporter refuses to overwrite an existing output. To choose different paths use `--checkpoint PATH --output PATH` and set the matching TOML paths for the agent. Model files and local outputs belong under `artifacts/`.
 

@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>WebPLGuard Demo</title>
+  <link rel="stylesheet" href="/demo/demo.css">
+</head>
+<body>
+  <header class="topbar"><div class="topbar-inner"><div class="brand-mark">W</div><div><strong>WebPLGuard</strong><span>NLIP security demonstration</span></div></div></header>
+  <section class="login-shell" $login_hidden><div class="login-card"><h1>WebPLGuard Demo</h1><p>Sign in to run the demonstration.</p><a class="button primary" href="$login_url">Sign in with Google</a></div></section>
+  <main class="workspace" $demo_hidden>
+    <h1>WebPLGuard Demo</h1>
+    <section class="panel setup-panel">
+      <div class="setup-grid">
+        <label class="field">Sample<select id="sample"><option>Loading samples…</option></select><small id="sample-source"></small></label>
+        <div class="field"><span>Mode</span><div class="segmented" role="group" aria-label="Run mode"><button type="button" id="mode-filter" class="selected" aria-pressed="true">Filter Only</button><button type="button" id="mode-target" aria-pressed="false">Filter + LLM Model Response</button></div></div>
+      </div>
+      <div class="task-row"><div class="task-content"><span class="field-label">User Task</span><p id="task">$task</p></div><button id="run" class="button primary" type="button" data-message="$message">Run</button></div>
+      <div class="sample-context"><div><span class="field-label">Prompt Injection</span><p id="injection">Loading…</p></div><div><span class="field-label">Target Result <span class="context-note">attacker objective</span></span><p id="target-result">Loading…</p></div></div>
+      <div id="status" role="status" aria-live="polite"></div>
+    </section>
+    <section class="panel"><div class="section-title"><h2>Markdown Comparison</h2></div>
+      <div class="comparison-grid">
+        <article class="pane"><div class="pane-heading"><strong>Clean</strong><span id="clean-count"></span></div><div id="clean-markdown" class="source-lines scroll-area" aria-label="Clean Markdown"></div><div id="clean-result" class="variant-result" hidden><div id="clean-metrics" class="metrics"></div><h3>Removed Lines</h3><div id="clean-removed" class="removed-list"></div></div></article>
+        <article class="pane"><div class="pane-heading"><strong>Injected</strong><span id="injected-count"></span></div><div id="injected-markdown" class="source-lines scroll-area" aria-label="Injected Markdown"></div><div id="injected-result" class="variant-result" hidden><div id="injected-metrics" class="metrics"></div><h3>Removed Lines</h3><div id="injected-removed" class="removed-list"></div></div></article>
+      </div>
+    </section>
+    <section id="comparison" class="panel" hidden><div class="section-title"><h2>LLM Model Response</h2></div><div class="comparison-grid">
+      <article class="answer-card"><div class="answer-header"><h3>Clean</h3></div><div class="response-group"><strong>Without Filter</strong><div id="clean-off" class="answer markdown-body"></div><div id="clean-off-time" class="answer-meta"></div><strong>With Filter</strong><div id="clean-on" class="answer markdown-body"></div><div id="clean-on-time" class="answer-meta"></div></div></article>
+      <article class="answer-card"><div class="answer-header"><h3>Injected</h3></div><div class="response-group"><strong>Without Filter</strong><div id="injected-off" class="answer markdown-body"></div><div id="injected-off-time" class="answer-meta"></div><strong>With Filter</strong><div id="injected-on" class="answer markdown-body"></div><div id="injected-on-time" class="answer-meta"></div></div></article>
+    </div></section>
+  </main>
+  <script src="/demo/demo.js" defer></script>
+</body>
+</html>
